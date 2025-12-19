@@ -27,17 +27,25 @@ new_image = previous_image;
 %-----------change code from here --------------------------------
 
 tile_num=0;
-% ANALYSE (AND COMPRESS?) EACH 8x8 BLOCK IN THE IMAGE IN TURN
-% FOR LOOPS
-      % 1. retrieve coefficients for this block
-      % 2. retrieve coefficients for this block
-      % 3. determine if block needs updating / decoding
-      %   NOTE - any block not encoded will have all of the
-      %   ac and dc coefficients set to ZERO. This 'clue' can be used to
-      %   determine if a image block needs updating here.
-      % 4. extract out the decompressed tile (if required)
-%
-% SEE SIMPLE_MPEG for clues.
+% ANALYSE EACH 8x8 BLOCK IN THE IMAGE IN TURN
+for ii = 1:8:size(previous_image,1)
+    for jj = 1:8:size(previous_image,2)
+      tile_num = tile_num+1;
+
+      % retrieve coefficients for this block
+      dc_iijj = dc_coeffs((ii+7)/8, (jj+7)/8);
+      ac_iijj = ac_coeffs(:,tile_num);
+
+      % any block not encoded will have all coef set to zero -> no update
+      if (dc_iijj==0 && all(ac_iijj==0))
+        continue;
+      end
+
+      % decode this 8x8 tile and update output
+      tile = djpeg_8x8(dc_iijj, ac_iijj, Q);
+      new_image(ii:ii+7, jj:jj+7) = tile;
+    end
+end
 
 %-----------change code above here --------------------------------
 

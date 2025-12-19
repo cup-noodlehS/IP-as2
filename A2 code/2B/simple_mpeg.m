@@ -61,7 +61,7 @@ for ii = 1:8:size(current_image,1)
         [dc_iijj,ac_iijj] = jpeg_8x8( tile , Q );
         % record coefficients for this block
         dc_coeffs((ii+7)/8, (jj+7)/8)= dc_iijj;
-        ac_coeffs(:,tile_num) = ac_iijj;
+        ac_coeffs(:,tile_num) = ac_iijj(:);
         
         % NOTE - any block not encoded by the above will have all of the
         % ac and dc coefficients set to ZERO. This 'clue' will be used in
